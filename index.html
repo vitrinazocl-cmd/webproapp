@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>WEBPROCHILE Soluciones Digitales | Portal RRHH & Billetera Virtual</title>
+  
+  <!-- Diagnostic Logger -->
+  <script>
+    window.onerror = function(msg, url, line) {
+      console.error('JS Error:', msg, url, line);
+    };
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <!-- Header Principal WEBPROCHILE -->
+  <header class="sf-header">
+    <div class="sf-header-container flex-between align-center">
+      <!-- Izquierda: Logo WEBPROCHILE Soluciones Digitales -->
+      <div class="sf-brand flex align-center gap-3">
+        <div class="sf-logo-box">
+          <span class="webpro-badge-logo">WEBPRO</span>
+          <span class="sf-app-title">CHILE</span>
+        </div>
+        <div class="sf-company-divider"></div>
+        <div class="sf-company-info">
+          <span class="sf-company-name"><i class="fa-solid fa-building"></i> WEBPROCHILE Soluciones Digitales</span>
+          <span class="sf-company-sub">Portal Integrado de Colaboradores & Finanzas</span>
+        </div>
+      </div>
+
+      <!-- Centro: Buscador Global -->
+      <div class="sf-search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          id="global-search-input" 
+          class="sf-search-input" 
+          placeholder="Buscar personas, billetera, liquidaciones, vacaciones..." 
+        />
+        <span class="search-kbd">Enter ↵</span>
+      </div>
+
+      <!-- Derecha: Notificaciones, Ayuda & Perfil -->
+      <div class="sf-user-actions flex align-center gap-3">
+        <button class="sf-icon-btn" id="btn-notifications" title="Notificaciones del Sistema">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-badge">3</span>
+        </button>
+
+        <button class="sf-icon-btn" id="btn-reset-demo" title="Restablecer Datos Demo">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+
+        <div class="sf-profile-menu flex align-center gap-2">
+          <img 
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" 
+            alt="Usuario Juan Manuel Mena" 
+            class="avatar-sm" 
+          />
+          <div class="user-info-header hidden-mobile">
+            <span class="user-name">Juan M. Mena</span>
+            <span class="user-role">Senior Front-End</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Flotante de Notificaciones -->
+    <div id="notifications-panel" class="notifications-dropdown shadow-lg hidden">
+      <div class="notif-header flex-between p-3 border-bottom">
+        <h4 class="font-bold font-sm"><i class="fa-solid fa-bell color-primary"></i> Notificaciones Recientes</h4>
+        <span class="font-xs text-muted">3 Nuevas</span>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item p-3 border-bottom">
+          <div class="font-xs font-bold text-success"><i class="fa-solid fa-circle-check"></i> Liquidación Disponible</div>
+          <div class="font-xs text-muted">Se ha emitido tu liquidación de sueldo de Agosto 2026. ¡Puedes abonarla a tu Billetera Virtual!</div>
+        </div>
+        <div class="notif-item p-3 border-bottom">
+          <div class="font-xs font-bold color-primary"><i class="fa-solid fa-plane"></i> Permiso Aprobado</div>
+          <div class="font-xs text-muted">Carolina Valenzuela aprobó tu solicitud de vacaciones para Septiembre.</div>
+        </div>
+        <div class="notif-item p-3">
+          <div class="font-xs font-bold text-warning"><i class="fa-solid fa-bullseye"></i> Evaluación Q3</div>
+          <div class="font-xs text-muted">Recuerda actualizar el progreso de tu objetivo de Arquitectura Front-End.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Navegación de Módulos (Subnav) -->
+  <nav class="sf-subnav">
+    <div class="sf-subnav-container flex align-center">
+      <button class="nav-tab active" data-tab="home">
+        <i class="fa-solid fa-house"></i> Inicio
+      </button>
+      <button class="nav-tab tab-highlight" data-tab="wallet">
+        <i class="fa-solid fa-wallet"></i> Billetera Virtual
+      </button>
+      <button class="nav-tab" data-tab="profile">
+        <i class="fa-solid fa-id-card"></i> Mi Expediente
+      </button>
+      <button class="nav-tab" data-tab="payslips">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Mis Liquidaciones
+      </button>
+      <button class="nav-tab" data-tab="goals">
+        <i class="fa-solid fa-bullseye"></i> Desempeño & Objetivos
+      </button>
+      <button class="nav-tab" data-tab="timeoff">
+        <i class="fa-solid fa-plane-departure"></i> Vacaciones & Permisos
+      </button>
+      <button class="nav-tab" data-tab="orgchart">
+        <i class="fa-solid fa-sitemap"></i> Organigrama
+      </button>
+      <button class="nav-tab" data-tab="learning">
+        <i class="fa-solid fa-graduation-cap"></i> Capacitación
+      </button>
+    </div>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL CONTENEDORA DE VISTAS (SPA) -->
+  <main id="main-content" class="app-main-container"></main>
+
+  <!-- Contenedor para Modales Dinámicos -->
+  <div id="modal-container"></div>
+
+  <!-- App Script Loaders con Cache-Busting -->
+  <script type="module" src="js/app.js?v=6"></script>
+</body>
+</html>
